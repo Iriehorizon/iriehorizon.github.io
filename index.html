@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101510">
+<meta name="description" content="Irie Horizon Reggae Music. Stream our reggae music worldwide on Spotify, Amazon Music and YouTube.">
+<title>Irie Horizon Reggae Music</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.9)),
+    url('background.jpg') center/cover fixed,
+    #101510;
+}
+main {
+  max-width: 460px;
+  margin: auto;
+  padding: 32px 22px;
+}
+.logo {
+  width: 65%;
+  max-width: 250px;
+  height: auto;
+  filter: drop-shadow(0 0 18px #b58b4655);
+}
+h1 {
+  color: #e6c477;
+  font-size: 27px;
+  letter-spacing: 2px;
+  margin: 24px 0 12px;
+}
+.subtitle {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.hint {
+  color: #ccc;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+.platform {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  text-decoration: none;
+  padding: 17px 20px;
+  margin: 14px 0;
+  border: 1px solid currentColor;
+  border-radius: 15px;
+  background: rgba(10,10,10,.88);
+  transition: transform .2s;
+}
+.platform:hover {
+  transform: scale(1.025);
+}
+.platform strong {
+  font-size: 21px;
+}
+.platform small {
+  display: block;
+  color: #ddd;
+  margin-top: 5px;
+}
+.spotify { color: #1ed760; }
+.amazon { color: #25c9ed; }
+.youtube { color: #ff4545; }
+.radio {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid #ad8b48;
+  border-radius: 16px;
+  background: rgba(0,0,0,.75);
+}
+.radio h2 {
+  color: #e6c477;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+button {
+  background: #d6b66b;
+  color: #111;
+  border: 0;
+  border-radius: 25px;
+  padding: 12px 22px;
+  margin: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.stripe {
+  height: 4px;
+  margin: 28px 0 18px;
+  border-radius: 5px;
+  background: linear-gradient(to right,
+    #159447 33.33%,
+    #edce36 33.33% 66.66%,
+    #ce2929 66.66%);
+}
+footer {
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.slogan {
+  color: #e6c477;
+  font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<img class="logo" src="logo.png"
+alt="Irie Horizon Reggae Music"
+onerror="this.style.display='none'">
+
+<h1>ONE LOVE. ONE WORLD.</h1>
+
+<p class="subtitle">
+Stream our reggae music worldwide.
+</p>
+
+<p class="hint">
+Choose your favorite platform
+</p>
+
+<a class="platform spotify"
+href="https://open.spotify.com/artist/4wDJ8mrsAV4EKANeTrkqrd">
+<div>
+<strong>Spotify</strong>
+<small>Stream &amp; Follow</small>
+</div>
+<span>❯</span>
+</a>
+
+<a class="platform amazon"
+href="https://music.amazon.de/artists/B0HXBQ624C">
+<div>
+<strong>Amazon Music</strong>
+<small>Listen &amp; Discover</small>
+</div>
+<span>❯</span>
+</a>
+
+<a class="platform youtube"
+href="https://www.youtube.com/@IrieHorizonReggaeMusic">
+<div>
+<strong>YouTube</strong>
+<small>Exclusive Mixes &amp; Music Videos</small>
+</div>
+<span>❯</span>
+</a>
+
+<section class="radio">
+<h2>IRIE HORIZON RADIO</h2>
+<p id="track">Random Reggae Selection</p>
+
+<audio id="audio" preload="none"></audio>
+
+<button id="play" onclick="toggleMusic()">
+▶ Play
+</button>
+
+<button onclick="nextTrack()">
+⏭ Next
+</button>
+
+<p id="status" aria-live="polite"></p>
+</section>
+
+<div class="stripe"></div>
+
+<p class="slogan">
+Feel the Rhythm. Live the Vibe.
+</p>
+
+<footer>
+© Irie Horizon Reggae Music<br>
+Est. 2025 · One Love 🇯🇲
+</footer>
+
+</main>
+
+<script>
+const tracks = [
+  // Music files will be added here.
+];
+
+const audio = document.getElementById('audio');
+const play = document.getElementById('play');
+const status = document.getElementById('status');
+
+let current = -1;
+audio.volume = 0.3;
+
+function selectTrack() {
+  if (!tracks.length) return false;
+
+  let last = current;
+  if (last === -1) {
+    try {
+      last = Number(localStorage.getItem('lastTrack') ?? -1);
+    } catch {}
+  }
+
+  const choices = tracks.map((t,i) => i)
+    .filter(i => i !== last || tracks.length === 1);
+
+  current = choices[
+    Math.floor(Math.random() * choices.length)
+  ];
+
+  audio.src = tracks[current].file;
+  document.getElementById('track').textContent =
+    tracks[current].title;
+
+  try {
+    localStorage.setItem('lastTrack', current);
+  } catch {}
+
+  return true;
+}
+
+async function startMusic() {
+  if (current === -1 && !selectTrack()) {
+    status.textContent = 'Radio coming soon!';
+    return;
+  }
+  try {
+    await audio.play();
+    status.textContent = '';
+  } catch {
+    status.textContent = 'Tap Play to start listening.';
+  }
+}
+
+function toggleMusic() {
+  if (audio.paused) startMusic();
+  else audio.pause();
+}
+
+function nextTrack() {
+  if (selectTrack()) startMusic();
+  else status.textContent = 'Radio coming soon!';
+}
+
+audio.addEventListener('ended', nextTrack);
+audio.addEventListener('play', () => {
+  play.textContent = '⏸ Pause';
+});
+audio.addEventListener('pause', () => {
+  play.textContent = '▶ Play';
+});
+
+if (selectTrack()) startMusic();
+</script>
+
+</body>
+</html>
